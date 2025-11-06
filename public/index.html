@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mafia Roles</title>
+  <style>
+    body { 
+      font-family: sans-serif; 
+      background: #0b0f14; 
+      color: #eaf2f9; 
+      margin: 0; 
+      padding: 20px; 
+      display: flex; 
+      flex-direction: column; 
+      align-items: center;
+    }
+    input, button {
+      margin: 6px;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #1c2832;
+      background: #10161b;
+      color: #eaf2f9;
+    }
+    button {
+      background: #5cc8ff;
+      color: #08202b;
+      border: none;
+      font-weight: bold;
+    }
+    #host, #player { display: none; }
+    ul { padding-left: 20px; }
+  </style>
+</head>
+<body>
+  <h1>⚔️ Mafia Roles (Multi-dispositivo)</h1>
+
+  <div id="choice">
+    <button id="create">Crear sala (Dios)</button><br>
+    <input id="code" placeholder="Código (ABCDE)" maxlength="5">
+    <input id="name" placeholder="Tu nombre">
+    <button id="join">Unirme</button>
+    <p id="msg" style="color:#ff8080"></p>
+  </div>
+
+  <div id="host">
+    <h2>Dios 👑 — Sala <span id="h-code"></span></h2>
+    <p>Jugadores conectados:</p>
+    <ul id="h-players"></ul>
+    <p>Roles especiales</p>
+    <input id="r-asesinos" type="number" value="1"> Asesinos
+    <input id="r-sherif" type="number" value="1"> Sherif
+    <input id="r-doctor" type="number" value="1"> Doctor<br>
+    <button id="save">Guardar config</button>
+    <button id="start">Iniciar partida</button>
+    <button id="reshuffle">Repartir de nuevo</button>
+    <h3>Asignaciones</h3>
+    <table border="1" id="assign" style="display:none">
+      <tbody id="assign-body"></tbody>
+    </table>
+  </div>
+
+  <div id="player">
+    <h2>Jugador — Sala <span id="p-code"></span></h2>
+    <p>Esperando que el Dios inicie...</p>
+    <h3>Tu rol: <span id="my-role">—</span></h3>
+    <ul id="p-players"></ul>
+  </div>
+
+  <div id="closed" style="display:none;color:#ff8080">
+    <h2>❌ La sala se cerró</h2>
+  </div>
+
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>

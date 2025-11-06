@@ -1,0 +1,7 @@
+{
+  "name": "mafia-roles-realtime",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": { "start": "node server.js", "dev": "NODE_ENV=development node server.js" },
+  "dependencies": { "express": "^4.21.0", "nanoid": "^5.0.7", "socket.io": "^4.7.5" }
+}
